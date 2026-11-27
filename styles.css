@@ -161,3 +161,26 @@
 .square.finish-square {
   background: #ffe6a6 !important;
 }
+
+.board { direction: ltr; }
+.square .tile-art { width: 72%; height: 74%; object-fit: contain; text-align: center; font-size: clamp(12px, 2.4vw, 30px); }
+.square-number { color: #234940; font-size: clamp(8px, 1vw, 13px); }
+.tile-target { position: absolute; right: 2px; bottom: 1px; font-size: clamp(7px, .9vw, 12px); }
+.board-heading b, .game-control .btn-primary, .answer-option { font-size: 1rem; }
+.board-heading small, .rule-box p, .game-control > p, .flashcard p { font-size: .875rem; color: #385a54; }
+.flashcard { margin-block: 20px; padding: 16px; border-radius: 15px; background: #edf8ff; }
+.flashcard h4 { margin: 0; font-size: 1rem; }
+.flashcard-face { display: grid; gap: 6px; width: 100%; min-height: 100px; place-content: center; padding: 12px; border: 1px solid #b4d8ed; border-radius: 12px; background: white; color: #174d51; font-size: 1rem; }
+.flashcard-face b { font: 700 2rem 'Noto Naskh Arabic', serif; }
+.flashcard-actions { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; margin-top: 10px; }
+.flashcard-actions button, .answer-option { min-height: 44px; }
+button:focus-visible { outline: 3px solid #217acf; outline-offset: 2px; }
+@media (max-width: 650px) {
+  .board { gap: 2px; padding: 4px; }
+  .square-number { top: 1px; left: 2px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dice.rolling { animation: none; }
+}
+.game-topic { display: grid; gap: 5px; margin-top: 14px; font-weight: 700; }
+.game-topic select { width: 100%; min-height: 44px; padding: 6px; border: 1px solid #c6ded5; border-radius: 8px; background: white; color: #234940; font: inherit; }

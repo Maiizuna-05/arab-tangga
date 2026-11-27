@@ -1,11 +1,12 @@
 # ArabTangga — Website Pembelajaran Bahasa Arab
 
-ArabTangga adalah website belajar Bahasa Arab berbasis permainan ular tangga, dibuat dengan React + Vite. Website dapat dipublikasikan di GitHub dan Netlify. Supabase bersifat opsional untuk autentikasi dan sinkronisasi progres ant perangkat.
+ArabTangga adalah website belajar Bahasa Arab berbasis permainan ular tangga, dibuat dengan React + Vite. Website dapat dipublikasikan di GitHub dan Netlify. Supabase bersifat opsional untuk autentikasi dan sinkronisasi progres antarperangkat.
 
 ## Fitur
 - 10 topik materi Bahasa Arab dengan kosakata berharakat, arti, penjelasan, contoh kalimat, dan text-to-speech browser.
 - Bank soal yang diperluas otomatis dari kosakata tiap materi (lebih dari 250 soal, tergantung jumlah kosakata pada data), selain soal konsep yang ditulis khusus. Setiap soal kosakata mempunyai empat opsi dan pembahasan.
-- Permainan ular tangga 100 kotak, dadu, ular/tangga, mode satu pemain dan dua pemain bergantian.
+- Permainan ular tangga 100 kotak, dadu, ilustrasi ular dan tangga, topik soal yang bisa dipilih, mode satu pemain dan dua pemain bergantian.
+- Kartu kosakata interaktif untuk setiap materi.
 - Kuis yang dapat difilter berdasarkan materi, skor dan progres lokal.
 - Papan peringkat online melalui Netlify Functions + Netlify Blobs.
 - Dashboard progres lokal, aktivitas terbaru, rekap per materi, dan ekspor CSV.
@@ -30,7 +31,7 @@ netlify dev
 
 ## B. Unggah repository ke GitHub
 1. Masuk ke https://github.com/ dan buat repository bernama `arab-tangga`.
-2. Unggah seluruh ISI folder proyek (jangan ZIP saja). Pastikan `package.json`, `netlify.toml`, `src/`, `netlify/`, dan `supabase/` berada di root repository.
+2. Unggah seluruh ISI folder proyek (jangan ZIP saja). Pastikan `package.json`, `netlify.toml`, `public/`, `netlify/`, dan `supabase/` berada di root repository.
 3. Commit perubahan. Repository boleh Public atau Private. Jangan unggah file `.env` yang berisi konfigurasi rahasia.
 
 Alternatif dengan Git:
@@ -49,7 +50,8 @@ Ganti `USERNAME` dengan nama akun GitHub.
 2. Hubungkan GitHub dan pilih repository `arab-tangga`.
 3. Build command: `npm run build`; publish directory: `dist`. Konfigurasi Functions sudah ditetapkan di `netlify.toml`.
 4. Klik **Deploy** dan tunggu build selesai.
-5. Buka URL `.netlify.app` yang disediakan Netlify.
+5. Buka URL `.netlify.app` yang disediakan Netlify. Untuk proyek yang sudah terhubung ke GitHub, gunakan proyek Netlify yang sama.
+6. Jika siswa akan masuk melalui tautan, periksa pengaturan perlindungan pengunjung pada proyek. Pengaturan **Team protection** mensyaratkan akun Netlify yang diundang. Uji akses dari jendela privat sebelum membagikan tautan.
 
 Setiap kali mengubah kode dan melakukan commit ke GitHub, Netlify akan membangun ulang website secara otomatis jika repository terhubung.
 
@@ -79,12 +81,12 @@ Akun online memerlukan proyek Supabase. Tanpa langkah ini, website tetap berfung
 **Keamanan:** gunakan hanya Project URL dan anon/public key pada frontend. Jangan pernah memasukkan Supabase `service_role` key ke file `.env` frontend, repository publik, atau variabel yang diawali `VITE_`. Kebijakan RLS di `schema.sql` membatasi siswa pada progres miliknya dan mengizinkan guru membaca progres siswa.
 
 ## E. Isi materi dan bank soal
-Materi tersimpan di `src/content-data.js`, array `LESSONS`. Setiap topik memiliki `id`, judul Arab, subtitle, tingkat, ikon, kosakata, penjelasan, dan contoh kalimat. Bank soal khusus berada pada array `raw`; soal kosakata tambahan dibuat otomatis dari seluruh kosakata dalam `LESSONS`.
+Materi tersimpan di `content-data.js`, array `LESSONS`. Setiap topik memiliki `id`, judul Arab, subtitle, tingkat, ikon, kosakata, penjelasan, dan contoh kalimat. Bank soal khusus berada pada array `raw`; soal kosakata tambahan dibuat otomatis dari seluruh kosakata dalam `LESSONS`.
 
 Saat menambah topik, pastikan `id` unik dan setiap soal memakai `lessonId` yang cocok. Periksa harakat, terjemahan, dan kunci jawaban dengan guru Bahasa Arab sebelum digunakan secara resmi.
 
 ## F. Catatan batasan
 - Dashboard lokal dan ekspor CSV hanya menggunakan data browser yang sedang digunakan. Rekap lintas perangkat tersedia setelah Supabase dikonfigurasi dan pengguna masuk.
-- Papan skor online adalah leaderboard sederhana. Untuk pemakaian sekolah dalam skala besar, pertimbangkan pembatasan pengiriman skor, moderasi nama, kebijakan privasi, dan persetujuan wali sesuai aturan sekolah.
+- Papan skor online bersifat publik, menampilkan 20 nama panggilan dengan skor tertinggi, dan menerima skor latihan yang dikirim oleh browser. Untuk pemakaian sekolah dalam skala besar, pertimbangkan pembatasan pengiriman skor, moderasi nama, kebijakan privasi, dan persetujuan wali sesuai aturan sekolah.
 - Audio pelafalan memakai text-to-speech browser; suara Arab bergantung pada perangkat dan browser.
 - Materi awal disiapkan sebagai konten edukasi dan perlu ditinjau kembali sebelum digunakan sebagai bahan ajar resmi.
