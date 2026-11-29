@@ -38,7 +38,17 @@ export const LESSONS = [
  {id:"nahwu", title:"أَسَاسِيَّاتُ النَّحْوِ", subtitle:"Dasar nahwu: isim, fi'il, huruf", level:"Menengah", icon:"✍️", vocabulary:[
   ["اِسْمٌ","Kata benda/isim"],["فِعْلٌ","Kata kerja/fi'il"],["حَرْفٌ","Partikel/huruf bermakna"],["مُبْتَدَأٌ","Subjek pada jumlah ismiyah"],["خَبَرٌ","Predikat jumlah ismiyah"],["فَاعِلٌ","Pelaku"],["مَفْعُولٌ بِهِ","Objek"],["مَرْفُوعٌ","Berstatus rafa'"],["مَنْصُوبٌ","Berstatus nashab"],["مَجْرُورٌ","Berstatus jar"]],
   explanation:"Jumlah ismiyah umumnya diawali isim: الطَّالِبُ مُجْتَهِدٌ (siswa itu rajin). Jumlah fi'liyah umumnya diawali fi'il: كَتَبَ الطَّالِبُ الدَّرْسَ (siswa menulis pelajaran).",
-  examples:[["الْبَيْتُ كَبِيرٌ","Rumah itu besar."],["كَتَبَ أَحْمَدُ الرِّسَالَةَ","Ahmad menulis surat."],["الْكِتَابُ فِي الْحَقِيبَةِ","Buku ada di dalam tas."]]}
+  examples:[["الْبَيْتُ كَبِيرٌ","Rumah itu besar."],["كَتَبَ أَحْمَدُ الرِّسَالَةَ","Ahmad menulis surat."],["الْكِتَابُ فِي الْحَقِيبَةِ","Buku ada di dalam tas."]]},
+ {id:"jumlah-ismiyah",title:"الْجُمْلَةُ الِاسْمِيَّةُ",subtitle:"Jumlah ismiyah",level:"Menengah",icon:"🧩",
+  vocabulary:[["مُبْتَدَأٌ","Pokok kalimat"],["خَبَرٌ","Keterangan tentang pokok kalimat"],["مُجْتَهِدٌ","Rajin (maskulin)"],["مُجْتَهِدَةٌ","Rajin (feminin)"],["نَظِيفٌ","Bersih (maskulin)"],["نَظِيفَةٌ","Bersih (feminin)"]],
+  explanation:"Bandingkan dengan kalimat Indonesia ‘Kelas itu bersih’. الْفَصْلُ adalah mubtada’ (hal yang dibicarakan) dan نَظِيفٌ adalah khabar (informasi tentangnya). Pada pola dasar ini, keduanya berstatus rafa’. Saat khabar berupa kata sifat, perhatikan bentuk maskulin atau feminin.",
+  examples:[["الْفَصْلُ نَظِيفٌ","Kelas itu bersih."],["الطَّالِبَةُ مُجْتَهِدَةٌ","Siswi itu rajin."],["الْبَابُ مَفْتُوحٌ","Pintu itu terbuka."]],
+  task:"Berpasangan, pilih satu benda di kelas. Buat kalimat pendek tentang benda itu. Minta teman menunjuk mubtada’ dan khabar, lalu bertukar peran."},
+ {id:"idafah",title:"الْإِضَافَةُ",subtitle:"Idafah: hubungan antarkata benda",level:"Menengah",icon:"🔗",
+  vocabulary:[["مُضَافٌ","Kata benda pertama pada idafah"],["مُضَافٌ إِلَيْهِ","Kata benda kedua pada idafah"],["كِتَابُ الطَّالِبِ","Buku siswa itu"],["بَابُ الْفَصْلِ","Pintu kelas itu"],["حَقِيبَةُ الْمُعَلِّمَةِ","Tas guru perempuan itu"],["مَكْتَبَةُ الْمَدْرَسَةِ","Perpustakaan sekolah itu"]],
+  explanation:"Dalam ‘buku siswa’, kata ‘siswa’ menjelaskan buku siapa. Pada كِتَابُ الطَّالِبِ, كِتَابُ adalah mudaf dan الطَّالِبِ adalah mudaf ilaih. Pada pola dasar ini kata pertama tanpa ال dan tanpa tanwin, sedangkan kata kedua berstatus jar.",
+  examples:[["هٰذَا كِتَابُ الطَّالِبِ","Ini buku siswa itu."],["بَابُ الْفَصْلِ مَفْتُوحٌ","Pintu kelas itu terbuka."],["أَيْنَ مَكْتَبَةُ الْمَدْرَسَةِ؟","Di mana perpustakaan sekolah itu?"]],
+  task:"Buat dua frasa idafah dari benda di sekitarmu. Garisbawahi mudaf dan lingkari mudaf ilaih. Bacakan frasa dan artinya kepada teman."}
 ];
 
 const raw = [
@@ -112,4 +122,10 @@ const vocabularyQuestions = allVocabulary.flatMap((entry, i) => {
     { id:`vocab-id-${i+1}`, lessonId:entry.lessonId, question:`Apa Bahasa Arab dari “${entry.meaning}”?`, options:arabicShuffled, answer:arabicCorrectIndex, explanation:`Bahasa Arab “${entry.meaning}” adalah ${entry.arabic}.` }
   ];
 });
-export const QUESTIONS = [...curatedQuestions, ...vocabularyQuestions];
+const structureQuestions = [
+  {id:"mts-ismiyah-1",lessonId:"jumlah-ismiyah",question:"Manakah khabar dalam الْفَصْلُ نَظِيفٌ?",options:["الْفَصْلُ","نَظِيفٌ"],answer:1,explanation:"نَظِيفٌ berarti ‘bersih’ dan menerangkan keadaan kelas."},
+  {id:"mts-ismiyah-2",lessonId:"jumlah-ismiyah",question:"Lengkapi: الطَّالِبَةُ ... (Siswi itu rajin).",options:["مُجْتَهِدَةٌ","مُجْتَهِدٌ"],answer:0,explanation:"الطَّالِبَةُ berbentuk feminin, sehingga khabar sifatnya juga berbentuk feminin."},
+  {id:"mts-idafah-1",lessonId:"idafah",question:"Manakah mudaf ilaih dalam كِتَابُ الطَّالِبِ?",options:["كِتَابُ","الطَّالِبِ"],answer:1,explanation:"الطَّالِبِ menjelaskan pemilik buku dan berstatus jar."},
+  {id:"mts-idafah-2",lessonId:"idafah",question:"Frasa mana yang berarti ‘pintu kelas itu’?",options:["بَابُ الْفَصْلِ","الْفَصْلُ نَظِيفٌ"],answer:0,explanation:"بَابُ berarti ‘pintu’ dan الْفَصْلِ menjelaskan pintu yang dimaksud."}
+];
+export const QUESTIONS = [...curatedQuestions, ...vocabularyQuestions, ...structureQuestions];

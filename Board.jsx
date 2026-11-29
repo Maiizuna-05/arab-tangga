@@ -8,23 +8,31 @@ const squares = Array.from({length:100}, (_, index) => {
   const column = index % 10;
   return (9 - row) * 10 + (row % 2 ? column + 1 : 10 - column);
 });
+const pictures = ['📘','✏️','🎒','🌙','⭐','🍎','🏫','🐪','🌴','🌸','🦋','🏠'];
 
-export default function Board({position, secondPosition}) {
+export default function Board({players,activeIndex}) {
   return <div className="board" aria-label="Papan ular tangga 100 petak">
     {squares.map(number => {
       const target = ladders[number] ?? snakes[number];
-      const kind = ladders[number] ? 'ladder' : snakes[number] ? 'snake' : null;
+      const kind = ladders[number] ? 'ladder' : snakes[number] ? 'snake' : '';
       const label = kind === 'ladder' ? 'Tangga' : 'Ular';
-      return <div key={number}
-        className={`square ${kind ? kind + '-square' : ''} ${number === 1 ? 'start-square' : ''} ${number === 100 ? 'finish-square' : ''} ${number === position ? 'player-square' : ''} ${number === secondPosition ? 'second-player-square' : ''}`}>
+      const illustration = kind === 'ladder' ? '🪜' : kind === 'snake' ? '🐍'
+        : number === 1 ? '🚩' : number === 100 ? '🏆' : pictures[(number-2)%pictures.length];
+      const occupied = players[activeIndex]?.position === number;
+      return <div key={number} title={kind ? label+' ke petak '+target : 'Petak '+number}
+        className={`square ${kind ? kind+'-square' : ''} ${number === 1 ? 'start-square' : ''} ${number === 100 ? 'finish-square' : ''} ${occupied ? 'player-square' : ''}`}>
         <span className="square-number">{number}</span>
-        {kind && <img className="tile-art" src={`/art/${kind}.webp`} alt={`${label} ke petak ${target}`}/>}
-        {kind && <span className="tile-target" aria-hidden="true">{target}</span>}
-        {number === 1 && <span className="tile-art" aria-label="Mulai">🚩</span>}
-        {number === 100 && <span className="tile-art" aria-label="Selesai">🏆</span>}
-        {number === position && <div className="pawn" aria-label="Pemain 1">🔵</div>}
-        {number === secondPosition && <div className="pawn second-pawn" aria-label="Pemain 2">🟠</div>}
+        <span className={`tile-art ${kind ? 'special-art' : 'word-art'}`} aria-hidden="true">{illustration}</span>
+        {kind && <span className="tile-target" aria-label={label+' ke petak '+target}>{target}</span>}
       </div>;
+    })}
+    {players.map((player,index)=>{
+      const cell=squares.indexOf(player.position);
+      const col=cell%10;
+      const row=Math.floor(cell/10);
+      return <div key={index} className={`board-token ${index===activeIndex?'active-token':''}`}
+        style={{'--col':col,'--row':row,'--chip':index,'--player-color':player.color}}
+        aria-label={`Pemain ${index+1} di petak ${player.position}`}>{index+1}</div>;
     })}
   </div>;
 }
