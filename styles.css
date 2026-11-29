@@ -208,5 +208,5 @@ button:focus-visible { outline: 3px solid #217acf; outline-offset: 2px; }
 .arena .dice{font-size:3.2rem;line-height:1.1}
 .arena .modal-backdrop{z-index:100}
 @media(prefers-reduced-motion:reduce){.board-token{transition:none}}
-.hero-art{background:#28194a url('url('./arabtangga-hero.webp') center right / cover no-repeat;border-radius:20px;min-height:215px}
+.hero-art{background:#28194a url("./arabtangga-hero.webp") center right / cover no-repeat;border-radius:20px;min-height:215px}
 .hero-art>*{display:none}
