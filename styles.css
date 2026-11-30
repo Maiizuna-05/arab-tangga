@@ -210,3 +210,121 @@ button:focus-visible { outline: 3px solid #217acf; outline-offset: 2px; }
 @media(prefers-reduced-motion:reduce){.board-token{transition:none}}
 .hero-art{background:#28194a url("./arabtangga-hero.webp") center right / cover no-repeat;border-radius:20px;min-height:215px}
 .hero-art>*{display:none}
+
+/* Animated artwork for the cover and the lesson library */
+.learning-cover {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  min-height: 240px;
+  border-radius: 20px;
+  background: #291b46;
+}
+.learning-cover-image {
+  position: absolute;
+  inset: 0;
+  background: url("./arabtangga-hero.webp") center / cover no-repeat;
+  animation: arab-cover-pan 13s ease-in-out infinite alternate;
+}
+.learning-cover-sparkle, .learning-cover-tile {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+.learning-cover-sparkle {
+  top: 14%;
+  left: 13%;
+  color: #ffe5a2;
+  font-size: 25px;
+  text-shadow: 0 0 12px #ffe5a276;
+  animation: arab-art-float 4s ease-in-out infinite alternate;
+}
+.learning-cover-sparkle:nth-of-type(2) {
+  top: 64%;
+  left: 81%;
+  font-size: 16px;
+  animation-delay: -2s;
+}
+.learning-cover-tile {
+  right: 8%;
+  bottom: 8%;
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: #fff5e4;
+  box-shadow: 0 7px 24px #170d3660;
+  font-size: 27px;
+  animation: arab-art-float 5s ease-in-out infinite alternate;
+}
+.learning-account-cover {
+  max-width: 620px;
+  margin-bottom: 20px;
+}
+.learning-account-cover .learning-cover {
+  min-height: 0;
+  aspect-ratio: 2.35;
+}
+.topic-art {
+  display: grid;
+  place-items: center;
+  position: relative;
+  overflow: hidden;
+  min-height: 136px;
+  margin: 16px 0;
+  border-radius: 18px;
+  background: radial-gradient(ellipse at center, #f4fffa, #d8f1ea);
+}
+.topic-art-blue { background: radial-gradient(ellipse at center, #fff, #e0ebfe); }
+.topic-art-peach { background: radial-gradient(ellipse at center, #fffaf0, #fbe6cd); }
+.topic-art-orbit {
+  position: absolute;
+  width: min(76%, 300px);
+  height: 78%;
+  border: 1px dashed #345c6540;
+  border-radius: 50%;
+  transform: rotate(-9deg);
+}
+.topic-art-subject, .topic-art-detail {
+  display: grid;
+  place-items: center;
+  border: 1px solid #ffffffb0;
+  background: #ffffffb0;
+  box-shadow: 0 9px 22px #31575919;
+  animation: arab-art-float 4s ease-in-out infinite alternate;
+}
+.topic-art-subject {
+  z-index: 1;
+  width: 76px;
+  height: 76px;
+  border-radius: 24px;
+  font-size: 39px;
+}
+.topic-art-detail {
+  position: absolute;
+  width: 45px;
+  height: 45px;
+  border-radius: 15px;
+  font-size: 24px;
+}
+.topic-art-detail-start { left: 16%; bottom: 18%; animation-delay: -1.7s; }
+.topic-art-detail-end { right: 15%; top: 17%; animation-delay: -3s; }
+@keyframes arab-cover-pan {
+  from { transform: scale(1); }
+  to { transform: scale(1.10); }
+}
+@keyframes arab-art-float {
+  from { transform: translateY(4px) rotate(-6deg); }
+  to { transform: translateY(-7px) rotate(5deg); }
+}
+@media (max-width: 650px) {
+  .learning-cover { min-height: 174px; margin-top: 16px; }
+  .learning-cover-image { background-position: center right; }
+  .topic-art { min-height: 120px; }
+  .topic-art-detail-start { left: 10%; }
+  .topic-art-detail-end { right: 10%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .learning-cover-image, .learning-cover-sparkle, .learning-cover-tile,
+  .topic-art-subject, .topic-art-detail { animation: none; }
+}

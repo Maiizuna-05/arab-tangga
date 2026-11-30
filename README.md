@@ -80,13 +80,19 @@ Akun online memerlukan proyek Supabase. Halaman belajar terbuka setelah pengguna
 
 **Keamanan:** gunakan hanya Project URL dan anon/public key pada frontend. Jangan pernah memasukkan Supabase `service_role` key ke file `.env` frontend, repository publik, atau variabel yang diawali `VITE_`. Kebijakan RLS di `schema.sql` membatasi siswa pada progres miliknya dan mengizinkan guru membaca progres siswa.
 
+### Pembaruan kelas dan ilustrasi untuk proyek yang sudah aktif
+1. Jalankan hanya `supabase/classrooms.sql` di SQL Editor Supabase. Skrip ini mengganti akses rekap seluruh siswa dengan rekap berdasarkan keanggotaan kelas. Untuk proyek baru, jalankan `supabase/schema.sql` dahulu, lalu `supabase/classrooms.sql`.
+2. Unggah `main.jsx`, `Classrooms.jsx`, `LearningArt.jsx`, `styles.css`, `README.md`, dan folder `supabase` dari paket pembaruan ke root repositori GitHub. Pastikan SQL baru tersimpan dengan path `supabase/classrooms.sql`.
+3. Setelah Cloudflare selesai deploy, guru membuka **Progres belajar → Rekap siswa per kelas**, membuat kelas, dan membagikan kode. Siswa membuka **Progres belajar → Kelas saya**, lalu memasukkan kode.
+4. Keanggotaan baru dibuat saat siswa memasukkan kode. Nama kelas bebas yang diisi saat daftar hanya informasi profil. Skor latihan sebelumnya tetap terkait dengan akun siswa dan tersedia dalam rekap setelah siswa bergabung.
+
 ## E. Isi materi dan bank soal
 Materi tersimpan di `content-data.js`, array `LESSONS`. Setiap topik memiliki `id`, judul Arab, subtitle, tingkat, ikon, kosakata, penjelasan, dan contoh kalimat. Bank soal khusus berada pada array `raw`; soal kosakata tambahan dibuat otomatis dari seluruh kosakata dalam `LESSONS`.
 
 Saat menambah topik, pastikan `id` unik dan setiap soal memakai `lessonId` yang cocok. Periksa harakat, terjemahan, dan kunci jawaban dengan guru Bahasa Arab sebelum digunakan secara resmi.
 
 ## F. Catatan batasan
-- Guru membuka **Progres belajar → Rekap siswa online**. Rekap menunjukkan poin latihan kumulatif per materi dan waktu pembaruan terakhir. Setiap soal benar unik bernilai 10 poin. Jawaban dinilai oleh aplikasi di browser sehingga rekap ditujukan untuk pemantauan latihan. Ekspor CSV bawaan mengekspor progres akun yang sedang dibuka.
+- Guru membuka **Progres belajar → Rekap siswa per kelas**. Rekap menunjukkan poin latihan kumulatif per materi dan waktu pembaruan terakhir. Setiap soal benar unik bernilai 10 poin. Jawaban dinilai oleh aplikasi di browser sehingga rekap ditujukan untuk pemantauan latihan. Ekspor CSV bawaan mengekspor progres akun yang sedang dibuka.
 - Papan skor online bersifat publik, menampilkan 20 nama panggilan dengan skor tertinggi, dan menerima skor latihan yang dikirim oleh browser. Untuk pemakaian sekolah dalam skala besar, pertimbangkan pembatasan pengiriman skor, moderasi nama, kebijakan privasi, dan persetujuan wali sesuai aturan sekolah.
 - Audio pelafalan memakai text-to-speech browser; suara Arab bergantung pada perangkat dan browser.
 - Materi awal disiapkan sebagai konten edukasi dan perlu ditinjau kembali sebelum digunakan sebagai bahan ajar resmi.
