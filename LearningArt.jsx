@@ -21,13 +21,17 @@ export function CoverArt() {
     <span className="learning-cover-sparkle">✦</span>
     <span className="learning-cover-sparkle">✦</span>
     <span className="learning-cover-tile">🎲</span>
+    <span className="learning-cover-letter learning-cover-letter-alif">ا</span>
+    <span className="learning-cover-letter learning-cover-letter-ba">ب</span>
+    <span className="learning-cover-letter learning-cover-letter-ta">ت</span>
   </div>;
 }
 
 export function TopicArt({lesson}) {
   const [subject, firstDetail, secondDetail, palette] = topicArt[lesson.id] ||
     [lesson.icon, '📖', '✏️', 'mint'];
-  return <div className={`topic-art topic-art-${palette}`} aria-hidden="true">
+  return <div className={`topic-art topic-art-${palette}`} role="img" aria-label={`Ilustrasi ${lesson.subtitle}`}>
+    <span className="topic-art-caption" aria-hidden="true">{lesson.subtitle}</span>
     <span className="topic-art-orbit" />
     <span className="topic-art-detail topic-art-detail-start">{firstDetail}</span>
     <span className="topic-art-subject">{subject}</span>

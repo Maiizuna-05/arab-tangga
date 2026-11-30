@@ -17,6 +17,8 @@ const delay = ms => new Promise(resolve=>setTimeout(resolve,ms));
 function App() {
   const [requestedPage, setPage] = useState('home');
   const [lessonId, setLessonId] = useState(LESSONS[0].id);
+  const lessonDetailRef = useRef(null);
+  const revealLessonRef = useRef(false);
   const [gamePlayers, setGamePlayers] = useState(makePlayers);
   const [gameMode, setGameMode] = useState(4);
   const [walking, setWalking] = useState(false);
@@ -67,6 +69,11 @@ function App() {
   const [cloudLoadedFor, setCloudLoadedFor] = useState(null);
   const accountId = authUser?.id;
   const page = accountId && cloudLoadedFor === accountId ? requestedPage : 'account';
+  useEffect(() => {
+    if (page !== 'learn' || !revealLessonRef.current) return;
+    revealLessonRef.current = false;
+    lessonDetailRef.current?.scrollIntoView({block: 'start'});
+  }, [page, lessonId]);
   useEffect(() => {
     setScore(0);
     setSolved([]);
@@ -143,6 +150,14 @@ function App() {
   }, [accountId, cloudLoadedFor, solved]);
   const nav = [{id:'home',label:'Beranda',icon:Home},{id:'learn',label:'Materi',icon:BookOpen},{id:'game',label:'Ular Tangga',icon:Gamepad2},{id:'quiz',label:'Latihan Soal',icon:Brain},{id:'ranking',label:'Papan Skor',icon:Trophy},{id:'dashboard',label:'Progres belajar',icon:GraduationCap},{id:'account',label:'Akun',icon:UserRound}];
   const go = p => {if ((!accountId || cloudLoadedFor !== accountId) && p !== 'account') return; if (gameBusy.current || activeQuestion) return; setExpanded(false);setPage(p);setMobileMenu(false);setNotice('');};
+  const selectLesson = id => {
+    if (id === lessonId) {
+      lessonDetailRef.current?.scrollIntoView({block: 'start'});
+      return;
+    }
+    revealLessonRef.current = true;
+    setLessonId(id);
+  };
   const toggleFullscreen = async () => {
     if (document.fullscreenElement === arena.current) {
       await document.exitFullscreen();
@@ -260,7 +275,7 @@ function App() {
           <div className="feature-grid"><button className="feature-card mint" onClick={()=>go('learn')}><div className="feature-icon"><BookOpen/></div><span className="feature-tag">PELAJARI</span><h3>Materi Bahasa Arab</h3><p>Kosakata, contoh kalimat, dan penjelasan sederhana.</p><span className="feature-link">Buka materi <ChevronRight size={16}/></span></button><button className="feature-card peach" onClick={()=>go('game')}><div className="feature-icon"><Gamepad2/></div><span className="feature-tag">BERMAIN</span><h3>Ular Tangga</h3><p>Lempar dadu, jawab soal, dan capai kotak ke-100.</p><span className="feature-link">Main sekarang <ChevronRight size={16}/></span></button><button className="feature-card lavender" onClick={()=>go('quiz')}><div className="feature-icon"><GraduationCap/></div><span className="feature-tag">BERLATIH</span><h3>Kuis Pengetahuan</h3><p>Uji pemahamanmu dari berbagai topik pembelajaran.</p><span className="feature-link">Mulai latihan <ChevronRight size={16}/></span></button></div>
           <section className="section-head top-gap"><div><div className="eyebrow muted">KURIKULUM RINGKAS</div><h2>Topik populer</h2></div><button className="text-button" onClick={()=>go('learn')}>Lihat semua <ChevronRight size={16}/></button></section><div className="lesson-preview">{LESSONS.slice(0,4).map(l=><button className="lesson-mini" key={l.id} onClick={()=>{setLessonId(l.id);go('learn')}}><span className="lesson-emoji">{l.icon}</span><span><b>{l.subtitle}</b><small>{l.vocabulary.length} kosakata · {l.level}</small></span><ChevronRight size={17}/></button>)}</div>
         </>}
-        {page==='learn' && <><div className="page-title"><div><div className="eyebrow muted">PERPUSTAKAAN BELAJAR</div><h1>Materi Bahasa Arab</h1><p>Pilih topik MTs, baca contoh, lalu coba latihan dari materi itu.</p></div><div className="title-icon"><BookOpen size={27}/></div></div><div className="filter-row">{['Semua','Pemula','Menengah'].map(f=><button key={f} onClick={()=>setLessonFilter(f)} className={`filter-chip ${lessonFilter===f?'selected':''}`}>{f}</button>)}</div><div className="lesson-layout"><div className="lesson-list">{filteredLessons.map(l=><button key={l.id} onClick={()=>setLessonId(l.id)} className={`lesson-select ${lessonId===l.id?'selected':''}`}><span className="lesson-emoji">{l.icon}</span><span><b>{l.subtitle}</b><small>{l.title}</small></span><ChevronRight size={17}/></button>)}</div><article className="lesson-detail"><div className="lesson-detail-top"><span className="lesson-emoji big">{currentLesson.icon}</span><span className="level-badge">{currentLesson.level}</span></div><h2>{currentLesson.title}</h2><h3>{currentLesson.subtitle}</h3><TopicArt key={currentLesson.id} lesson={currentLesson}/><p className="lesson-explain">{currentLesson.explanation}</p><Flashcards key={currentLesson.id} lesson={currentLesson} speak={speak}/><h4>Kosakata penting <span>{currentLesson.vocabulary.length} kata</span></h4><div className="vocab-grid">{currentLesson.vocabulary.map((v,i)=><div className="vocab-item" key={i}><span className="vocab-pictogram" aria-hidden="true">{vocabularyIcon(v[1])}</span><div><b className="arabic" dir="rtl">{v[0]}</b><small>{v[1]}</small></div><button aria-label="Dengarkan pelafalan" onClick={()=>speak(v[0])}><Volume2 size={17}/></button></div>)}</div><h4>Contoh penggunaan</h4><div className="examples">{currentLesson.examples.map((e,i)=><div key={i}><b className="arabic" dir="rtl">{e[0]}</b><span>{e[1]}</span><button onClick={()=>speak(e[0])}><Volume2 size={16}/></button></div>)}</div><div className="rule-box"><b>Praktik bersama teman</b><p>{currentLesson.task ?? 'Pilih tiga kosakata dari topik ini. Ucapkan dalam bahasa Arab, minta teman menyebutkan artinya, lalu tukar peran. Buat satu kalimat sederhana menggunakan salah satu kata tadi.'}</p></div><button className="btn-primary full-btn" onClick={()=>{setQuizTopic(currentLesson.id);go('quiz')}}>Latihan topik ini <ChevronRight size={17}/></button></article></div></>}
+        {page==='learn' && <><div className="page-title"><div><div className="eyebrow muted">PERPUSTAKAAN BELAJAR</div><h1>Materi Bahasa Arab</h1><p>Pilih topik MTs, baca contoh, lalu coba latihan dari materi itu.</p></div><div className="title-icon"><BookOpen size={27}/></div></div><div className="filter-row">{['Semua','Pemula','Menengah'].map(f=><button key={f} onClick={()=>setLessonFilter(f)} className={`filter-chip ${lessonFilter===f?'selected':''}`}>{f}</button>)}</div><div className="lesson-layout"><div className="lesson-list">{filteredLessons.map(l=><button key={l.id} onClick={()=>selectLesson(l.id)} aria-pressed={lessonId === l.id} className={`lesson-select ${lessonId===l.id?'selected':''}`}><span className="lesson-emoji">{l.icon}</span><span><b>{l.subtitle}</b><small>{l.title}</small></span><ChevronRight size={17}/></button>)}</div><article key={currentLesson.id} className="lesson-detail" ref={lessonDetailRef}><div className="lesson-detail-top"><span className="lesson-emoji big">{currentLesson.icon}</span><span className="level-badge">{currentLesson.level}</span></div><h2>{currentLesson.title}</h2><h3>{currentLesson.subtitle}</h3><TopicArt lesson={currentLesson}/><p className="lesson-explain">{currentLesson.explanation}</p><Flashcards key={currentLesson.id} lesson={currentLesson} speak={speak}/><h4>Kosakata penting <span>{currentLesson.vocabulary.length} kata</span></h4><div className="vocab-grid">{currentLesson.vocabulary.map((v,i)=><div className="vocab-item" key={i}><span className="vocab-pictogram" aria-hidden="true">{vocabularyIcon(v[1])}</span><div><b className="arabic" dir="rtl">{v[0]}</b><small>{v[1]}</small></div><button aria-label="Dengarkan pelafalan" onClick={()=>speak(v[0])}><Volume2 size={17}/></button></div>)}</div><h4>Contoh penggunaan</h4><div className="examples">{currentLesson.examples.map((e,i)=><div key={i}><b className="arabic" dir="rtl">{e[0]}</b><span>{e[1]}</span><button onClick={()=>speak(e[0])}><Volume2 size={16}/></button></div>)}</div><div className="rule-box"><b>Praktik bersama teman</b><p>{currentLesson.task ?? 'Pilih tiga kosakata dari topik ini. Ucapkan dalam bahasa Arab, minta teman menyebutkan artinya, lalu tukar peran. Buat satu kalimat sederhana menggunakan salah satu kata tadi.'}</p></div><button className="btn-primary full-btn" onClick={()=>{setQuizTopic(currentLesson.id);go('quiz')}}>Latihan topik ini <ChevronRight size={17}/></button></article></div></>}
         {page==='game' && <section ref={arena} className={`arena ${expanded?'arena-expanded':''}`}>
           <div className="page-title"><div><h1>Ular Tangga Arab</h1><p>Belajar Bahasa Arab untuk siswa MTs.</p></div><div className="arena-actions">
             <button className="btn-secondary" onClick={toggleFullscreen}>{fullscreen || expanded ? 'Keluar layar penuh' : '⛶ Layar penuh'}</button>

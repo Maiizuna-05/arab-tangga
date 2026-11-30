@@ -328,3 +328,71 @@ button:focus-visible { outline: 3px solid #217acf; outline-offset: 2px; }
   .learning-cover-image, .learning-cover-sparkle, .learning-cover-tile,
   .topic-art-subject, .topic-art-detail { animation: none; }
 }
+
+.lesson-detail { scroll-margin-top: 84px; }
+.topic-art {
+  grid-template-rows: 1fr auto;
+  padding: 14px 10px 10px;
+  animation: arab-topic-appear 280ms ease-out;
+}
+.topic-art-caption {
+  grid-row: 2;
+  max-width: 100%;
+  position: relative;
+  z-index: 2;
+  padding: 4px 10px;
+  border-radius: 10px;
+  background: #ffffffd9;
+  color: #19333a;
+  font-size: 12px;
+  font-weight: 700;
+  text-align: center;
+}
+.topic-art-subject { grid-row: 1; grid-column: 1; }
+.topic-art-caption { grid-column: 1; }
+@keyframes arab-topic-appear {
+  from { opacity: .25; transform: translateY(5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .topic-art { animation: none; }
+}
+
+/* Bright classroom palette and floating Arabic letter tiles */
+.app-shell { background: #f5f9ff; }
+.hero {
+  background: linear-gradient(135deg, #e2f7fb 10%, #edf0ff 52%, #fff0d3);
+  gap: 18px;
+}
+.learning-cover { background: #78cfea; }
+.learning-cover-image {
+  background-image: url("./arabtangga-cover-color.webp");
+  background-position: center 53%;
+}
+.learning-cover-sparkle { color: #fff4b1; text-shadow: 0 1px 6px #8c5849; }
+.learning-cover-letter {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: clamp(30px, 9%, 46px);
+  aspect-ratio: 1;
+  border: 2px solid #ffffffbb;
+  border-radius: 13px;
+  box-shadow: 0 6px 16px #234c6d42;
+  color: #23375f;
+  font-size: clamp(18px, 3vw, 28px);
+  font-weight: 700;
+  animation: arab-art-float 4.6s ease-in-out infinite alternate;
+}
+.learning-cover-letter-alif { left: 8%; top: 26%; background: #ffdf7c; }
+.learning-cover-letter-ba { left: 20%; top: 45%; background: #ffb3c6; animation-delay: -1.4s; }
+.learning-cover-letter-ta { left: 9%; top: 65%; background: #abf2d6; animation-delay: -3s; }
+.feature-card.mint { background: linear-gradient(145deg, #e3fbf4, #f4fffc); }
+.feature-card.peach { background: linear-gradient(145deg, #ffe7ce, #fff8eb); }
+.feature-card.lavender { background: linear-gradient(145deg, #e9e5ff, #faf7ff); }
+.topic-art-mint { background: radial-gradient(ellipse at center, #f4fffa, #bff1df); }
+.topic-art-blue { background: radial-gradient(ellipse at center, #fff, #cbdcff); }
+.topic-art-peach { background: radial-gradient(ellipse at center, #fffaf0, #ffdaba); }
+@media (prefers-reduced-motion: reduce) {
+  .learning-cover-letter { animation: none; }
+}
