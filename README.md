@@ -1,6 +1,6 @@
 # ArabTangga — Website Pembelajaran Bahasa Arab
 
-ArabTangga adalah website belajar Bahasa Arab berbasis permainan ular tangga, dibuat dengan React + Vite. Website dapat dipublikasikan di GitHub dan Netlify. Supabase bersifat opsional untuk autentikasi dan sinkronisasi progres antarperangkat.
+ArabTangga adalah website belajar Bahasa Arab berbasis permainan ular tangga, dibuat dengan React + Vite. Website dapat dipublikasikan di GitHub dan Netlify. Supabase diperlukan untuk login dan penyimpanan progres antarperangkat.
 
 ## Fitur
 - 10 topik materi Bahasa Arab dengan kosakata berharakat, arti, penjelasan, contoh kalimat, dan text-to-speech browser.
@@ -10,7 +10,7 @@ ArabTangga adalah website belajar Bahasa Arab berbasis permainan ular tangga, di
 - Kuis yang dapat difilter berdasarkan materi, skor dan progres lokal.
 - Papan peringkat online melalui Netlify Functions + Netlify Blobs.
 - Dashboard progres lokal, aktivitas terbaru, rekap per materi, dan ekspor CSV.
-- Akun siswa opsional melalui Supabase Auth; progres tersimpan ke database Supabase. Akun guru dapat melihat ringkasan progres siswa setelah peran guru diatur oleh administrator.
+- Akun siswa wajib melalui Supabase Auth; progres tersimpan ke database Supabase. Akun guru dapat melihat ringkasan progres siswa setelah peran guru diatur oleh administrator.
 - Desain responsif untuk desktop dan ponsel.
 
 ## A. Jalankan di komputer
@@ -55,8 +55,8 @@ Ganti `USERNAME` dengan nama akun GitHub.
 
 Setiap kali mengubah kode dan melakukan commit ke GitHub, Netlify akan membangun ulang website secara otomatis jika repository terhubung.
 
-## D. Mengaktifkan akun siswa/guru dan database online (opsional, disarankan untuk penggunaan kelas)
-Akun online memerlukan proyek Supabase. Tanpa langkah ini, website tetap berfungsi dalam mode lokal dan papan skor online Netlify; progres lokal tidak otomatis pindah antarperangkat.
+## D. Mengaktifkan akun siswa/guru dan database online
+Akun online memerlukan proyek Supabase. Halaman belajar terbuka setelah pengguna masuk dan progres akun berhasil dimuat. Progres tamu dari browser versi lama tidak ditambahkan ke akun.
 
 1. Buat proyek di https://supabase.com/.
 2. Di proyek Supabase, buka **SQL Editor → New query**.
@@ -68,7 +68,7 @@ Akun online memerlukan proyek Supabase. Tanpa langkah ini, website tetap berfung
    VITE_SUPABASE_ANON_KEY=ANON_PUBLIC_KEY
    ```
 6. Restart server `npm run dev` setelah mengubah `.env`.
-7. Untuk website Netlify, buka **Site configuration → Environment variables** dan tambahkan variabel `VITE_SUPABASE_URL` serta `VITE_SUPABASE_ANON_KEY` dengan nilai yang sama. Kemudian lakukan **Trigger deploy → Deploy site**.
+7. Untuk arab-tangga.pages.dev, buka **Cloudflare → Workers & Pages → arab-tangga → Settings → Variables and Secrets**. Tambahkan kedua variabel ke environment Production. Pastikan perintah build adalah `npm run build` dan direktori output adalah `dist`, lalu deploy ulang. Di Supabase **Authentication → URL Configuration**, tetapkan Site URL ke `https://arab-tangga.pages.dev` agar tautan konfirmasi kembali ke website.
 8. Buka menu **Akun** di website, lalu daftar sebagai siswa atau masuk. Jika Supabase mengharuskan konfirmasi email, buka email konfirmasi terlebih dahulu.
 9. Untuk menjadikan akun sebagai guru, daftar akun dengan email guru, lalu administrator membuka SQL Editor dan menjalankan query berikut dengan email yang sesuai:
    ```sql
@@ -86,7 +86,7 @@ Materi tersimpan di `content-data.js`, array `LESSONS`. Setiap topik memiliki `i
 Saat menambah topik, pastikan `id` unik dan setiap soal memakai `lessonId` yang cocok. Periksa harakat, terjemahan, dan kunci jawaban dengan guru Bahasa Arab sebelum digunakan secara resmi.
 
 ## F. Catatan batasan
-- Dashboard lokal dan ekspor CSV hanya menggunakan data browser yang sedang digunakan. Rekap lintas perangkat tersedia setelah Supabase dikonfigurasi dan pengguna masuk.
+- Guru membuka **Progres belajar → Rekap siswa online**. Rekap menunjukkan poin latihan kumulatif per materi dan waktu pembaruan terakhir. Setiap soal benar unik bernilai 10 poin. Jawaban dinilai oleh aplikasi di browser sehingga rekap ditujukan untuk pemantauan latihan. Ekspor CSV bawaan mengekspor progres akun yang sedang dibuka.
 - Papan skor online bersifat publik, menampilkan 20 nama panggilan dengan skor tertinggi, dan menerima skor latihan yang dikirim oleh browser. Untuk pemakaian sekolah dalam skala besar, pertimbangkan pembatasan pengiriman skor, moderasi nama, kebijakan privasi, dan persetujuan wali sesuai aturan sekolah.
 - Audio pelafalan memakai text-to-speech browser; suara Arab bergantung pada perangkat dan browser.
 - Materi awal disiapkan sebagai konten edukasi dan perlu ditinjau kembali sebelum digunakan sebagai bahan ajar resmi.
