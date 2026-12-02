@@ -396,3 +396,203 @@ button:focus-visible { outline: 3px solid #217acf; outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) {
   .learning-cover-letter { animation: none; }
 }
+
+/* Illustrated sign-in and classroom theme */
+.app-shell {
+  background: radial-gradient(ellipse at top right, #e5e7ff, transparent 38rem), #f5f9ff;
+}
+
+.sidebar {
+  background: linear-gradient(165deg, #16344b, #232752);
+  border-right: 0;
+  color: #f2f8ff;
+  overflow-y: auto;
+}
+
+.sidebar .brand small,
+.sidebar .profile-mini small,
+.sidebar .nav-label,
+.sidebar .sidebar-foot {
+  color: #c0d0e7;
+}
+
+.sidebar .profile-mini {
+  background: #ffffff13;
+}
+
+.sidebar .nav-item,
+.sidebar .mobile-close {
+  color: #e1ebf8;
+}
+
+.sidebar .nav-item:hover {
+  background: #ffffff18;
+}
+
+.sidebar .nav-item.active {
+  background: #a8f2dc;
+  color: #143f43;
+}
+
+.sidebar .nav-count {
+  background: #ffffff21;
+}
+
+.sidebar .nav-item.active .nav-count {
+  background: #ffffff80;
+}
+
+.app-shell :focus-visible {
+  outline: 3px solid #7554cc;
+  outline-offset: 3px;
+}
+
+.sidebar :focus-visible {
+  outline-color: #ffd777;
+}
+
+.page-title {
+  gap: 12px;
+  padding: clamp(16px, 3vw, 26px);
+  border: 1px solid #dfe5f7;
+  border-radius: 22px;
+  background: linear-gradient(105deg, #fff, #e7f7ff 68%, #eee6ff);
+}
+
+.page-title .title-icon {
+  flex-shrink: 0;
+  background: #dcd5ff;
+  color: #533697;
+}
+
+.page-title .title-icon.gold {
+  background: #ffe8aa;
+  color: #795014;
+}
+
+.feature-card h3 {
+  color: #18304b;
+}
+
+.section-head p,
+.page-title p,
+.feature-card p,
+.dashboard-panel .muted-copy {
+  color: #4a6273;
+  font-size: .875rem;
+}
+
+.dashboard-panel,
+.lesson-detail,
+.quiz-main,
+.quiz-side,
+.ranking-main,
+.submit-score,
+.board-wrap,
+.game-control {
+  border-color: #dfe6f2;
+  box-shadow: 0 8px 24px #283b6410;
+}
+
+.dashboard-stats > :nth-child(1),
+.game-summary > :nth-child(1) {
+  background: #dbf7ef;
+}
+
+.dashboard-stats > :nth-child(2),
+.game-summary > :nth-child(2) {
+  background: #eee8ff;
+}
+
+.dashboard-stats > :nth-child(3),
+.game-summary > :nth-child(3) {
+  background: #fff0d1;
+}
+
+.account-card {
+  background: linear-gradient(155deg, #edf0ff, #fff 63%);
+}
+
+.account-avatar {
+  background: #dacfff;
+  color: #4e318a;
+}
+
+.content:has(> .auth-layout) {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 18px;
+  max-width: 1260px;
+}
+
+.content:has(> .auth-layout) > :not(.learning-account-cover, .auth-layout) {
+  grid-column: 1 / -1;
+}
+
+.content:has(> .auth-layout) > .page-title {
+  margin: 0;
+}
+
+.content:has(> .auth-layout) > .learning-account-cover {
+  align-self: stretch;
+  display: flex;
+  max-width: none;
+  margin: 0;
+}
+
+.content:has(> .auth-layout) .learning-account-cover .learning-cover {
+  width: 100%;
+  min-height: 300px;
+  aspect-ratio: auto;
+  margin: 0;
+}
+
+.content:has(> .auth-layout) .learning-cover-image {
+  background-position: 62% center;
+}
+
+.auth-layout {
+  max-width: none;
+}
+
+.auth-layout .auth-panel {
+  padding: clamp(18px, 3vw, 34px);
+  border-top: 4px solid #7159bc;
+  border-radius: 22px;
+}
+
+.auth-layout .auth-panel h2 {
+  color: #242b52;
+}
+
+.auth-layout .auth-panel label,
+.auth-layout .filter-chip,
+.auth-layout .btn-primary {
+  font-size: .875rem;
+}
+
+.auth-layout .filter-row {
+  flex-wrap: wrap;
+}
+
+.auth-layout .auth-input {
+  background: #f8f8ff;
+  border-color: #cfd8ea;
+  font-size: 1rem;
+}
+
+.auth-layout .auth-panel > small {
+  color: #506477;
+  font-size: .8125rem;
+}
+
+@media (max-width: 740px), (min-width: 901px) and (max-width: 1020px) {
+  .content:has(> .auth-layout) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .content:has(> .auth-layout) .learning-account-cover .learning-cover {
+    min-height: clamp(120px, 25vw, 210px);
+  }
+}
